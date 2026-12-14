@@ -1,0 +1,23 @@
+Loaded 58 targets & sequences from meta.npz (sample: PPARD len=276)
+Saved multi-scale protein embeddings to [workspace]/cache_gemini/esm2_v5_multi.npz in 142.8s
+18 most isolated targets (3-mer max sim): [('CASP3', 0.067), ('MMP13', 0.072), ('DHFR', 0.085), ('CA2', 0.087), ('ADAM17', 0.087), ('PTPN1', 0.09)]
+[SUB-43K] v3_ref_raw_35m_g3_r2         | LOPO-58=4.52194 | Hard-18=6.21612
+[SUB-43K] lig_res_35m_g3_r2            | LOPO-58=0.84067 | Hard-18=0.90531
+[SUB-43K] lig_res_35m_g2.5_r1.5        | LOPO-58=0.83976 | Hard-18=0.90869
+[SUB-43K] simplex_res_35m_g3_r2        | LOPO-58=0.84341 | Hard-18=0.90498
+[SUB-43K] affine_res_35m_g3_r2         | LOPO-58=0.84668 | Hard-18=0.90447
+[SUB-43K] lig_res_650m_g3_r2           | LOPO-58=0.85081 | Hard-18=0.89980
+[SUB-43K] multi_esm_lig_res_A          | LOPO-58=0.84411 | Hard-18=0.89944
+[SUB-43K] multi_esm_lig_res_B          | LOPO-58=0.84367 | Hard-18=0.90192
+[SUB-43K] multi_esm_simplex_A          | LOPO-58=0.84677 | Hard-18=0.89949
+[SUB-43K] multi_esm_affine_A           | LOPO-58=0.84992 | Hard-18=0.89944
+[SUB-43K] multi_esm_lig_res_C_35_650   | LOPO-58=0.84340 | Hard-18=0.90152
+[SUB-43K] multi_esm_affine_C_35_650    | LOPO-58=0.84917 | Hard-18=0.90138
+
+=== FULL 260,155-LIGAND LOPO VERIFICATION ===
+[FULL-260K] lig_res_35m_g2.5_r1.5        | LOPO-58=nan | Hard-18=0.91011
+[FULL-260K] lig_res_35m_g3_r2            | LOPO-58=nan | Hard-18=0.90672
+[FULL-260K] multi_esm_lig_res_C_35_650   | LOPO-58=nan | Hard-18=0.90291
+[FULL-260K] simplex_res_35m_g3_r2        | LOPO-58=nan | Hard-18=0.90637
+[FULL-260K] v3_ref_raw_35m_g3_r2         | LOPO-58=nan | Hard-18=6.22091
+Saved results to [workspace]/AI-Chemistry-Final-Project/project_gemini/v5_experiments/protein_v5_results.json

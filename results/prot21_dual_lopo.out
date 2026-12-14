@@ -1,0 +1,4 @@
+Exact Leak-Free Full-260K LOPO Verification matching code/predictor.py (N=260155, T=58, reg=0.5)
+Z-score Mix KRR (g=3.0)       | LOPO-58=0.84246 | Hard-18=0.89830
+SVD-16 RBF KRR (g=2.2)        | LOPO-58=0.83983 | Hard-18=0.90179
+Dual 50:50 Blend (v21 final)  | LOPO-58=0.83814 | Hard-18=0.89863

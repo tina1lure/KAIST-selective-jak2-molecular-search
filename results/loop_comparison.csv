@@ -1,0 +1,4 @@
+variant,policy,mean_F,valid_candidates,docking_calls,active_seconds,runs,evaluation
+v23b_s222,Predicted-score shortlist,-1.8788825259875057,20,100,1723.0154257474933,1,official local grader
+v27a_s222_gaingnn,Expanded shortlist + slot gain,-1.9099283550474062,20,100,1724.6944290510146,1,official local grader
+v29h_s222_gp12,Slot gain + LCK residual GP reg=0.12,-1.96306641641178,20,100,1721.9691374484682,1,official local grader

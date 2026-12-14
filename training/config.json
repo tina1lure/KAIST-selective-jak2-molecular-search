@@ -1,0 +1,40 @@
+{
+  "purpose": "Reproduce v21 34-model Predictor ensemble, multi-scale ESM-2/3-mer Dual KRR protein transfer, and Loop seed pool",
+  "seed": 42,
+  "deterministic": false,
+  "device": "cuda",
+  "preprocessing": "RDKit canonical SMILES, Morgan/atom-pair/topological-torsion/MACCS fingerprints + 74 physicochemical descriptors, atom/bond graphs (from cache/smiles.txt); molecular models mask missing targets in loss, while protein transfer imputes missing values with per-molecule row-mean and uses row-centered residuals",
+  "split": "5-fold Murcko scaffold split (val_fold in 0..4; -1 for full-data models)",
+  "pretrained_models": [
+    {"repo": "facebook/esm2_t12_35M_UR50D", "commit": "6fbf070e65b0b7291e7bbcd451118c216cff79d8", "frozen_layers": "all (12/12)", "finetuned_layers": "none (0)"},
+    {"repo": "facebook/esm2_t30_150M_UR50D", "commit": "a695f6045e2e32885fa60af20c13cb35398ce30c", "frozen_layers": "all (30/30)", "finetuned_layers": "none (0)"},
+    {"repo": "facebook/esm2_t33_650M_UR50D", "commit": "08e4846e537177426273712802403f7ba8261b6c", "frozen_layers": "all (33/33)", "finetuned_layers": "none (0)"}
+  ],
+  "ensemble_weights": {
+    "base_13": 0.08,
+    "mega_21": 0.92,
+    "base_13_internal": {
+      "mlp_sum": 0.30,
+      "mlp_each": 0.06,
+      "dmpnn_sum": 0.70,
+      "dmpnn_wide_each": 0.09,
+      "dmpnn_fold0_and_full_each": 0.08333333333333333
+    }
+  },
+  "model_schedules": {
+    "mlp_fold0": {"fold": 0, "seed": 42, "hidden": 1280, "blocks": 4, "dropout": 0.15, "batch_size": 512, "lr": 0.0015, "wd": 0.0001, "epochs": 35},
+    "mlp_opt_fold1_to_4": {"folds": [1, 2, 3, 4], "seeds": [201, 202, 203, 204], "hidden": 1280, "blocks": 4, "dropout": 0.15, "batch_size": 512, "lr": 0.0015, "wd": 0.0001, "epochs": 16},
+    "dmpnn_fold0": {"fold": 0, "seed": 42, "hidden": 512, "depth": 5, "dropout": 0.10, "batch_size": 256, "lr": 0.0012, "wd": 0.0001, "epochs": 25},
+    "dmpnn_wide_fold0_to_4": {"folds": [0, 1, 2, 3, 4], "seeds": [300, 301, 302, 303, 304], "hidden": 640, "depth": 6, "dropout": 0.10, "batch_size": 256, "lr": 0.0012, "wd": 0.0001, "epochs": 25},
+    "dmpnn_full_s101": {"fold": -1, "seed": 101, "hidden": 512, "depth": 5, "dropout": 0.10, "batch_size": 256, "lr": 0.0012, "wd": 0.0001, "epochs": 25},
+    "dmpnn_full_s202": {"fold": -1, "seed": 202, "hidden": 640, "depth": 6, "dropout": 0.10, "batch_size": 256, "lr": 0.0012, "wd": 0.0001, "epochs": 25},
+    "hybrid_v5_5fold": {"folds": [0, 1, 2, 3, 4], "seed_formula": "500 + fold", "dropout": 0.15, "batch_size": 256, "lr": 0.0011, "wd": 0.00012, "epochs": 24},
+    "hybrid_v5_full_s701_s702": {"fold": -1, "seeds": [701, 702], "dropout": 0.15, "batch_size": 256, "lr": 0.00105, "wd": 0.00013, "epochs": 14},
+    "hybrid_v5_full_s703_s704": {"fold": -1, "seeds": [703, 704], "dropout": 0.15, "batch_size": 256, "lr": 0.0010, "wd": 0.00013, "epochs": 15},
+    "hybrid_v6_5fold": {"folds": [0, 1, 2, 3, 4], "seed_formula": "600 + 17*fold", "dropout": 0.22, "batch_size": 256, "lr": 0.00095, "wd": 0.00035, "epochs": 18},
+    "gine_vn_5fold": {"folds": [0, 1, 2, 3, 4], "seed_formula": "800 + 13*fold", "dropout": 0.16, "batch_size": 256, "lr": 0.00105, "wd": 0.00015, "epochs": 16},
+    "gine_vn_full_s800": {"fold": -1, "seed": 800, "dropout": 0.16, "batch_size": 256, "lr": 0.00105, "wd": 0.00015, "epochs": 13},
+    "gine_vn_full_s801": {"fold": -1, "seed": 801, "dropout": 0.16, "batch_size": 256, "lr": 0.00105, "wd": 0.00015, "epochs": 16}
+  },
+  "checkpoint_selection": "Best validation RMSE on held-out Murcko scaffold fold (EMA weights for Base-13 and Mega-21); final EMA weights at fixed epoch for full-data models"
+}
