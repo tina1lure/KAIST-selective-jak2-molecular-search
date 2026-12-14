@@ -1,0 +1,26 @@
+# Large model and data files
+artifacts/
+data/
+cache/
+.cache/
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+*.npz
+*.npy
+*.zip
+# Environments and generated outputs
+.venv/
+__pycache__/
+*.py[cod]
+logs/
+runs/
+*.aux
+*.log
+# Credentials and local configuration
+.env
+.env.*
+*.pem
+*.key
+.DS_Store
